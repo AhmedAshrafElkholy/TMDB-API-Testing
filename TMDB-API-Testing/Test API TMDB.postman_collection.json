@@ -1,0 +1,720 @@
+{
+  "info": {
+    "_postman_id": "293e2d6a-0b66-4bf0-80ce-437b5d1f35e4",
+    "name": "Test API TMDB",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54052161",
+    "_collection_link": "https://go.postman.co/collection/54052161-293e2d6a-0b66-4bf0-80ce-437b5d1f35e4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "authentication",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Authentication valid\", () => {\r",
+              "    pm.expect(data.success).to.be.true;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{Bearer token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/authentication",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "authentication"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search movie",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+              "\r",
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Results exist\", () => {\r",
+              "    pm.expect(data.results.length).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Required fields exist\", () => {\r",
+              "    let movie = data.results[0];\r",
+              "\r",
+              "    pm.expect(movie.id).to.exist;\r",
+              "    pm.expect(movie.title).to.exist;\r",
+              "    pm.expect(movie.release_date).to.exist;\r",
+              "    pm.expect(movie.overview).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/search/movie?query=inception&la nguage=en-US",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "search",
+            "movie"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "inception"
+            },
+            {
+              "key": "la nguage",
+              "value": "en-US"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search TV",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+              "\r",
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Results not empty\", () => {\r",
+              "    pm.expect(data.results.length).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TV fields valid\", () => {\r",
+              "    let tv = data.results[0];\r",
+              "\r",
+              "    pm.expect(tv.id).to.exist;\r",
+              "    pm.expect(tv.name).to.exist;\r",
+              "    pm.expect(tv.first_air_date).to.exist;\r",
+              "    pm.expect(tv.overview).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/search/tv?query=breaking+bad&la nguage=en-US",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "search",
+            "tv"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "breaking+bad"
+            },
+            {
+              "key": "la nguage",
+              "value": "en-US"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movie Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r",
+              "\r",
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Movie fields exist\", () => {\r",
+              "    pm.expect(data.title).to.exist;\r",
+              "    pm.expect(data.runtime).to.exist;\r",
+              "    pm.expect(data.release_date).to.exist;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Genres not empty\", () => {\r",
+              "    pm.expect(data.genres.length).to.be.above(0);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/movie/550",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "movie",
+            "550"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movie Credits",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Cast exists\", () => {\r",
+              "    pm.expect(data.cast.length).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Crew exists\", () => {\r",
+              "    pm.expect(data.crew.length).to.be.above(0);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/movie/550/credits",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "movie",
+            "550",
+            "credits"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Popular Movies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"20 results returned\", () => {\r",
+              "    pm.expect(data.results.length).to.equal(20);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Pagination exists\", () => {\r",
+              "    pm.expect(data.page).to.exist;\r",
+              "    pm.expect(data.total_pages).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/movie/popular?language=en-US&pa ge=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "movie",
+            "popular"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en-US"
+            },
+            {
+              "key": "pa ge",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TV Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"TV fields exist\", () => {\r",
+              "    pm.expect(data.name).to.exist;\r",
+              "    pm.expect(data.number_of_seasons).to.exist;\r",
+              "    pm.expect(data.first_air_date).to.exist;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Genres exist\", () => {\r",
+              "    pm.expect(data.genres.length).to.be.above(0);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tv/9813",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tv",
+            "9813"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Genres",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Genres list exists\", () => {\r",
+              "    pm.expect(data.genres.length).to.be.above(0);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/genre/movie/list?language=en",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "genre",
+            "movie",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Discover Movies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Results exist\", () => {\r",
+              "    pm.expect(data.results.length).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Movie structure valid\", () => {\r",
+              "    let movie = data.results[0];\r",
+              "\r",
+              "    pm.expect(movie.genre_ids).to.be.an(\"array\");\r",
+              "    pm.expect(movie.vote_average).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/discover/movie?with_genres=28&sort_by=popularity.desc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "discover",
+            "movie"
+          ],
+          "query": [
+            {
+              "key": "with_genres",
+              "value": "28"
+            },
+            {
+              "key": "sort_by",
+              "value": "popularity.desc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Now Playing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Dates exist\", () => {\r",
+              "    pm.expect(data.dates).to.exist;\r",
+              "    pm.expect(data.dates.maximum).to.exist;\r",
+              "    pm.expect(data.dates.minimum).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/movie/now_playing?language=en-U S&page=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "movie",
+            "now_playing"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en-U S"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Person Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Person fields exist\", () => {\r",
+              "    pm.expect(data.name).to.exist;\r",
+              "    pm.expect(data.biography).to.exist;\r",
+              "    pm.expect(data.birthday).to.exist;\r",
+              "    pm.expect(data.place_of_birth).to.exist;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Popularity is number\", () => {\r",
+              "    pm.expect(data.popularity).to.be.a(\"number\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/person/287",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "person",
+            "287"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Watchlist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is valid\", () => {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+              "});\r",
+              "\r",
+              "let data = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Success is true\", () => {\r",
+              "    pm.expect(data.success).to.be.true;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status message exists\", () => {\r",
+              "    pm.expect(data.status_message).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "bearer",
+            "value": "{{Bearer token}}",
+            "type": "text"
+          },
+          {
+            "key": "watchlist",
+            "value": "true",
+            "type": "text"
+          },
+          {
+            "key": "account-id",
+            "value": "23272959",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"media_type\": \"movie\",\r\n  \"media_id\": 550,\r\n  \"watchlist\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/account/23272959/watchlist",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "account",
+            "23272959",
+            "watchlist"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{Bearer token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
